@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DueNext — Never miss a deadline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⏳</span>
+      <h1>Due<span>Next</span></h1>
+    </div>
+    <button id="themeToggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+  </header>
+
+  <main class="container">
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat-card">
+        <div class="ring" id="progressRing"><span id="progressText">0%</span></div>
+        <div>
+          <p class="stat-label">Progress</p>
+          <p class="stat-value" id="doneCount">0 / 0 done</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <p class="stat-label">Crunch Meter</p>
+          <p class="stat-value" id="crunchLabel">Chill 😌</p>
+          <div class="meter"><div class="meter-fill" id="crunchFill"></div></div>
+        </div>
+      </div>
+      <div class="stat-card next-up">
+        <div>
+          <p class="stat-label">Next Up</p>
+          <p class="stat-value" id="nextUpTitle">Nothing due 🎉</p>
+          <p class="next-time" id="nextUpTime"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add task -->
+    <section class="card">
+      <h2>Add a deadline</h2>
+      <div class="quick-add">
+        <input type="text" id="quickInput" autocomplete="off"
+          placeholder='✨ Just type it: "DSA quiz friday 5pm" or "OOP assignment kal 11pm"' />
+        <button type="button" id="quickBtn" class="btn-primary">Add</button>
+      </div>
+      <p class="quick-preview" id="quickPreview">Smart add understands subjects, task types, days, dates and times.</p>
+      <p class="divider"><span>or fill it in manually</span></p>
+      <form id="taskForm" class="task-form">
+        <input type="text" id="title" placeholder="e.g. DSA Assignment 3" required maxlength="60" />
+        <input type="text" id="subject" placeholder="Subject (e.g. DSA)" maxlength="25" list="subjectList" />
+        <datalist id="subjectList"></datalist>
+        <select id="type">
+          <option value="Assignment">📝 Assignment</option>
+          <option value="Quiz">❓ Quiz</option>
+          <option value="Exam">📚 Exam</option>
+          <option value="Project">🛠️ Project</option>
+          <option value="Other">📌 Other</option>
+        </select>
+        <input type="datetime-local" id="due" required />
+        <button type="submit" class="btn-primary">+ Add</button>
+      </form>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <div class="chips" id="subjectChips"></div>
+      <div class="filter-right">
+        <select id="statusFilter">
+          <option value="active">Active</option>
+          <option value="done">Completed</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Task list -->
+    <section id="taskList" class="task-list"></section>
+    <div id="emptyState" class="empty">
+      <p class="empty-emoji">📭</p>
+      <p>No deadlines here. Add one above!</p>
+    </div>
+
+    <!-- Tech Projects, Hackathons, Events & Workshops -->
+    <section class="card" id="techHubSection" style="margin-top: 20px;">
+      <h2>💻 Tech Projects, Hackathons, Events & Workshops</h2>
+      <form id="techHubForm" class="task-form" style="margin-bottom: 14px;">
+        <input type="text" id="thTitle" placeholder="Tech Project, Hackathon, Event or Workshop" required maxlength="60" />
+        <input type="text" id="thStack" placeholder="Topic / Stack (e.g. AI, Web, CS)" maxlength="25" />
+        <select id="thCategory">
+          <option value="Tech Project">💻 Tech Project</option>
+          <option value="Hackathon">⚡ Hackathon</option>
+          <option value="Event">🎤 Event</option>
+          <option value="Workshop">🛠️ Workshop</option>
+        </select>
+        <input type="datetime-local" id="thDue" required />
+        <button type="submit" class="btn-primary">+ Add</button>
+      </form>
+      <div id="techHubList" class="task-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Built in 24 hours for Aenox × CodieValley Challenge #01</footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
