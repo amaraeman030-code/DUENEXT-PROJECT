@@ -4,7 +4,7 @@
 
 Built in 24 hours for the **Aenox × CodieValley Challenge #01: Ship Anything in 24 Hours**.
 
-🔗 **Live demo:** _add your Vercel/Netlify link here_
+🔗 **Live demo:** https://drive.google.com/file/d/1S45o2mroXSq7fI3dIIh5NgwnGIRtMHI4/view?usp=drivesdk
 
 ---
 
